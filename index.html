@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BookMyMovie &mdash; Frontend</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <div class="brand">BookMyMovie</div>
+    <nav>
+      <button id="nav-home" class="link">Home</button>
+      <button id="nav-movies" class="link">Movies</button>
+      <button id="nav-bookings" class="link">My Tickets</button>
+      <button id="btn-logout" class="btn small hidden">Logout</button>
+      <button id="btn-login" class="btn small">Login</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Home / Hero -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <h1>BookMyMovie</h1>
+      <p class="lead">Find movies, choose seats and book instantly.</p>
+      <div class="hero-actions">
+        <button id="start-browse" class="btn large">Browse movies</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login / Register (modal) -->
+  <section id="view-login" class="view">
+    <div class="card auth-card">
+      <h2>Login</h2>
+      <form id="login-form">
+        <input id="login-username" placeholder="Username" required />
+        <input id="login-password" placeholder="Password" type="password" required />
+        <div class="actions">
+          <button type="submit" class="btn">Login</button>
+          <button id="open-register" type="button" class="btn outline"> Sign up</button>
+        </div>
+      </form>
+      <div id="login-error" class="error"></div>
+      <div class="actions">
+        <button id="google-login" type="button" class="btn outline">Continue with Google</button>
+      </div>
+      <div id="google-login-error" class="error" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+  
+
+  <!-- Locations -->
+  <section id="view-locations" class="view">
+    <div class="card">
+      <h2>Select Location</h2>
+      <input id="loc-search" placeholder="Search location..." />
+      <select id="loc-select" size="6"></select>
+      <div class="actions">
+        <button id="loc-continue" class="btn">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Movies -->
+  <section id="view-movies" class="view">
+    <div class="card">
+      <h2 id="movies-title">Movies</h2>
+      <input id="movie-search" placeholder="Search movies..." />
+      <div id="movies-grid" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- Movie Details & Theatres -->
+  <section id="view-moviedetail" class="view">
+    <div class="card">
+      <button id="back-to-movies" class="link">&larr; Back</button>
+      <h2 id="md-title">Movie</h2>
+      <p id="md-genre" class="muted"></p>
+      <p id="md-desc"></p>
+      <h3>Theatres & Showtimes</h3>
+      <div id="theatres-list" class="list"></div>
+    </div>
+  </section>
+
+  <!-- Seat selection -->
+  <section id="view-seats" class="view">
+    <div class="card">
+      <button id="back-to-theatres" class="link">&larr; Back</button>
+      <h2 id="seats-header">Select Seats</h2>
+      <div id="seat-legend" class="legend">
+        <div><span class="seat seat-available"></span> Available</div>
+        <div><span class="seat seat-selected"></span> Selected</div>
+        <div><span class="seat seat-gold"></span> Gold</div>
+        <div><span class="seat seat-diamond"></span> Diamond</div>
+      </div>
+      <div id="seats-grid" class="seats-grid"></div>
+
+      <div class="checkout">
+        <div>Selected: <span id="sel-count">0</span>  &bull;  Total: &#8377;<span id="sel-total">0</span></div>
+        <button id="proceed-pay" class="btn">Proceed</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Razorpay payment -->
+  <section id="view-payment" class="view">
+    <div class="card">
+      <h2>Payment</h2>
+      <div id="payment-summary"></div>
+      <div id="payment-status" class="muted" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button id="pay-now" class="btn">Pay with Razorpay</button>
+        <button id="retry-verification" class="btn outline hidden">Retry payment verification</button>
+        <button id="pay-cancel" class="btn outline">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticket -->
+  <section id="view-ticket" class="view">
+    <div class="card">
+      <h2>Booking Confirmed</h2>
+      <pre id="ticket-json" class="ticket-box"></pre>
+      <div class="actions">
+        <button id="done-home" class="btn">Done</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- My Bookings -->
+  <section id="view-bookings" class="view">
+    <div class="card">
+      <h2>My Tickets</h2>
+      <div id="my-bookings-list"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Register Modal -->
+<div id="register-modal" class="modal">
+  <div class="modal-content card">
+    <h3> Sign up</h3>
+    <form id="register-form">
+      <input id="reg-username" required placeholder="Username" />
+      <input id="reg-password" required placeholder="Password" type="password" />
+      <input id="reg-email" required placeholder="Email" type="email" />
+      <input id="reg-mobile" required placeholder="Mobile number" />
+      <div class="actions">
+        <button type="submit" class="btn">Register</button>
+        <button id="reg-cancel" type="button" class="btn outline">Cancel</button>
+      </div>
+    </form>
+    <div id="reg-error" class="error"></div>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
